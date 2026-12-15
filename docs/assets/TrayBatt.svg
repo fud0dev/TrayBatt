@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27272A"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="boltGrad" x1="90" y1="56" x2="168" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle background -->
+  <rect x="16" y="16" width="224" height="224" rx="54" fill="url(#bgGrad)"/>
+  <rect x="17.5" y="17.5" width="221" height="221" rx="52.5" stroke="url(#rimGrad)" stroke-width="3"/>
+
+  <!-- Subtle ambient glow -->
+  <circle cx="128" cy="132" r="92" fill="url(#glowGrad)"/>
+
+  <!-- Battery cap -->
+  <rect x="102" y="46" width="52" height="12" rx="6" fill="url(#boltGrad)"/>
+
+  <!-- Battery outer frame -->
+  <rect x="74" y="64" width="108" height="144" rx="22" stroke="url(#boltGrad)" stroke-width="11"/>
+
+  <!-- Precision lightning bolt -->
+  <path d="M138 86L101 138H128L118 186L155 134H128L138 86Z" fill="url(#boltGrad)"/>
+</svg>
