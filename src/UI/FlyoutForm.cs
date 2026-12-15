@@ -314,6 +314,25 @@ namespace WirelessBatteryMonitor.UI
                 _settingsPanel.Visible = false;
                 _devicesContainer.Visible = true;
             }
+
+            AdjustFlyoutHeight();
+        }
+
+        private void AdjustFlyoutHeight()
+        {
+            int oldHeight = Height;
+            int targetHeight = _showingSettings
+                ? 330
+                : Math.Max(260, Math.Min(480, 90 + Math.Max(1, _devices.Count) * 84));
+
+            Height = targetHeight;
+            _devicesContainer.Height = Height - 78;
+            _settingsPanel.Height = Height - 86;
+
+            if (Visible)
+            {
+                Top -= (targetHeight - oldHeight);
+            }
         }
 
         private void LoadSettingsIntoUi()
@@ -505,10 +524,12 @@ namespace WirelessBatteryMonitor.UI
         public void ShowNearTray()
         {
             Rectangle wa = Screen.PrimaryScreen.WorkingArea;
-            int targetHeight = Math.Max(260, Math.Min(480, 90 + Math.Max(1, _devices.Count) * 84));
-            if (_showingSettings) targetHeight = 320;
+            int targetHeight = _showingSettings
+                ? 330
+                : Math.Max(260, Math.Min(480, 90 + Math.Max(1, _devices.Count) * 84));
             Height = targetHeight;
             _devicesContainer.Height = Height - 78;
+            _settingsPanel.Height = Height - 86;
 
             Left = wa.Right - Width - 12;
             Top = wa.Bottom - Height - 12;
