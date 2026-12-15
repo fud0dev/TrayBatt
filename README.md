@@ -1,107 +1,109 @@
 # TrayBatt
 
-**Monitor de batería ligero y nativo para dispositivos inalámbricos en Windows 10 y Windows 11.**
+**Lightweight, native wireless device battery monitor for Windows 10 and Windows 11.**
 
-TrayBatt muestra el porcentaje de batería de tus periféricos inalámbricos (ratones, auriculares, teclados y mandos) directamente en tu barra de tareas, sin necesidad de tener abiertos programas pesados en segundo plano como Logitech G HUB, Razer Synapse o Corsair iCUE.
-
----
-
-## ✨ Características principales
-
-- **Directo en tu barra de tareas (Multipantalla):**
-  - Muestra iconos minimalistas junto al porcentaje de cada dispositivo en **todas tus pantallas conectadas**, ubicado por defecto a la izquierda del todo de cada barra de tareas.
-  - **Sin bordes ni recuadros:** fondo transparente que se integra con tu barra de tareas.
-  - **Arrastrable:** mantén pulsado el clic izquierdo sobre la barra para moverla a donde quieras (su posición se guarda automáticamente). Si quieres devolverla a la izquierda, haz clic derecho → **Snap Taskbar Bars to Left**.
-- **Ocultación inteligente en pantalla completa:**
-  - Detecta automáticamente cuando abres un juego (pantalla completa o sin bordes) o un vídeo en pantalla completa y oculta la barra **únicamente en ese monitor** para no estorbar. Al salir de pantalla completa, vuelve a aparecer sola.
-- **Reajuste automático de monitores:**
-  - Si conectas/desconectas una pantalla o cambias la resolución o escala de Windows, TrayBatt reposiciona automáticamente las barras en cada monitor.
-- **Código de colores instantáneo:**
-  - **Verde:** `50%` o más.
-  - **Naranja:** entre `20%` y `49%`.
-  - **Rojo:** por debajo de `20%`.
-  - **Azul cielo (`⚡`):** dispositivo cargando.
-- **Panel flotante (Flyout):**
-  - Haz clic izquierdo en la barra de tareas o en el icono de la bandeja del sistema para ver todos tus dispositivos, su origen de detección y su barra de progreso.
-  - Marca la estrella **`★`** en cualquier dispositivo para fijarlo en el icono de la bandeja del sistema.
-- **Alertas de batería baja:**
-  - Recibe una notificación de Windows cuando algún dispositivo baje del umbral que elijas (`10%`, `15%`, `20%` o `30%`), con un margen de 30 minutos entre avisos para no molestar.
-- **Totalmente configurable:**
-  - Intervalo de actualización en minutos (`1`, `2`, `5`, `10`, `15`, `30`, `45` o `60` minutos) más botón de refresco manual inmediato.
-  - Opción para iniciar automáticamente con Windows.
-  - Opción para mostrar u ocultar el widget de la barra de tareas.
-- **Ultraligero y privado:**
-  - Un único ejecutable nativo (sin instaladores, sin telemetría, sin conexión a internet y con consumo mínimo de RAM).
+TrayBatt displays battery percentages for your wireless peripherals (mice, headsets, keyboards, and controllers) directly on your taskbar, without requiring heavy background suites like Logitech G HUB, Razer Synapse, or Corsair iCUE.
 
 ---
 
-## 🎮 Dispositivos compatibles
+## ✨ Key Features
 
-TrayBatt lee la batería directamente mediante las APIs nativas de Windows y protocolos HID:
+- **Right on Your Taskbar (Multi-Monitor):**
+  - Displays clean, minimalist device icons and battery percentages on **every connected monitor**, positioned on the far left of each taskbar by default.
+  - **Borderless & Transparent:** blends seamlessly into your Windows taskbar with no box or outline.
+  - **Draggable:** click and drag the bar anywhere you like (its position is saved automatically). Right-click → **Snap Taskbar Bars to Left** to return it to the far left on all monitors.
+- **Fullscreen Auto-Hide:**
+  - Automatically detects fullscreen or borderless games and fullscreen videos, hiding the bar **only on that monitor** so it never gets in the way. It reappears automatically as soon as you exit fullscreen.
+- **Automatic Display Realignment:**
+  - Listens to Windows display changes so plugging/unplugging a monitor or changing resolution/scaling automatically repositions every bar.
+- **Instant Color-Coded Readout:**
+  - **Green:** `50%` and above.
+  - **Orange:** `20%` to `49%`.
+  - **Red:** below `20%`.
+  - **Sky Blue (`⚡`):** charging.
+- **Clean Flyout Panel:**
+  - Left-click the taskbar bar or system tray icon to view all detected devices, their protocol source, and battery bars.
+  - Click the **`★`** icon on any device to pin its percentage to the system tray icon.
+- **Low-Battery Alerts:**
+  - Native Windows toast notifications when any device drops below your chosen threshold (`10%`, `15%`, `20%`, or `30%`), with a 30-minute cooldown to avoid spam.
+- **Flexible Settings:**
+  - Refresh interval in minutes (`1`, `2`, `5`, `10`, `15`, `30`, `45`, or `60` minutes) plus an instant manual refresh button.
+  - Optional **Start automatically with Windows** toggle.
+  - Toggle to show or hide the taskbar widget.
+- **Ultra-Lightweight & Private:**
+  - Single portable native executable with zero telemetry, no internet connection, and minimal RAM usage.
 
-| Tecnología / Marca | Dispositivos soportados |
+---
+
+## 🎮 Supported Devices & Protocols
+
+TrayBatt queries battery levels directly via native Windows APIs and HID protocols:
+
+| Technology / Brand | Supported Devices |
 | :--- | :--- |
-| **Logitech (HID++ 2.0)** | Ratones, teclados y auriculares inalámbricos por receptor **Lightspeed**, **Unifying**, **Bolt** o cable (ej. *PRO X Superlight*, *PRO X Wireless Gaming Headset*, *G733*, *G305*, *MX Master*, etc.). |
-| **Sony PlayStation (HID)** | Mandos **DualSense (PS5)**, **DualSense Edge** y **DualShock 4 (PS4)**, incluyendo estado de carga. |
-| **Microsoft Xbox (XInput)** | Hasta 4 mandos inalámbricos **Xbox 360 / One / Series**. |
-| **Bluetooth / BLE (Windows PnP)** | Auriculares, ratones, teclados y accesorios Bluetooth estándar que reporten su batería a Windows. |
+| **Logitech (HID++ 2.0)** | Wireless mice, keyboards, and headsets over **Lightspeed**, **Unifying**, **Bolt** receivers, or USB (e.g. *PRO X Superlight*, *PRO X Wireless Gaming Headset*, *G733*, *G305*, *MX Master*, etc.). |
+| **Sony PlayStation (HID)** | **DualSense (PS5)**, **DualSense Edge**, and **DualShock 4 (PS4)** controllers, including charging status. |
+| **Microsoft Xbox (XInput)** | Up to 4 wireless **Xbox 360 / One / Series** controllers. |
+| **Bluetooth / BLE (Windows PnP)** | Standard Bluetooth headsets, mice, keyboards, and accessories that report battery levels to Windows. |
 
 ---
 
-## 🚀 Instalación y uso
+## 🚀 Installation & Usage
 
-### Opción recomendada (Ejecutable listo para usar)
-1. Descarga `TrayBatt.exe` desde la sección **Releases** (o desde la carpeta `dist/`).
-2. Haz doble clic en `TrayBatt.exe` — **no requiere instalación ni descargas adicionales**.
-3. Al abrirlo:
-   - Verás los iconos y porcentajes en la parte izquierda de tu barra de tareas.
-   - Haz **clic izquierdo** sobre la barra (o sobre el icono en la bandeja del sistema junto al reloj) para abrir el panel completo.
-   - Pulsa el icono **`⚙`** para configurar el intervalo de actualización, el umbral de aviso de batería baja y el inicio automático con Windows.
-   - Haz **clic derecho** sobre la barra o el icono de la bandeja para acceder al menú rápido:
-     - **Open TrayBatt:** abre el panel.
-     - **Snap Taskbar Bars to Left:** devuelve las barras a la esquina izquierda de cada monitor.
-     - **Refresh Now:** fuerza una lectura inmediata.
-     - **Exit:** cierra la aplicación.
+### Quick Start (Ready-to-Run Executable)
+1. Download `TrayBatt.exe` from the **Releases** page (or from the `dist/` folder).
+2. Double-click `TrayBatt.exe` — **no installer or external runtime required**.
+3. Usage:
+   - Your connected devices will appear on the far left of every taskbar.
+   - **Left-click** the taskbar bar (or the system tray icon near the clock) to open the flyout panel.
+   - Click **`⚙`** to configure the refresh interval, low-battery threshold, Windows auto-start, and taskbar widget visibility.
+   - **Right-click** the bar or tray icon for quick actions:
+     - **Open TrayBatt:** opens the flyout panel.
+     - **Snap Taskbar Bars to Left:** resets all bars to the far left of each monitor.
+     - **Refresh Now:** triggers an immediate hardware scan.
+     - **Exit:** closes TrayBatt.
 
-> **Dónde se guarda tu configuración:**  
-> Tus ajustes y la posición de la barra se guardan localmente en `%LocalAppData%\TrayBatt\settings.ini`.
-
----
-
-## 🛠️ Compilar desde el código fuente
-
-No necesitas Visual Studio ni instalar SDKs externos: TrayBatt se compila con el compilador de C# (`csc.exe`) que ya viene incluido en Windows 10 y Windows 11.
-
-1. Clona o descarga este repositorio.
-2. Ejecuta **`build.bat`** desde la raíz del proyecto.
-3. El ejecutable final se generará en `dist\TrayBatt.exe` con el icono `assets\TrayBatt.ico` embebido.
+> **Where settings are stored:**  
+> Preferences and bar coordinates are saved locally at `%LocalAppData%\TrayBatt\settings.ini`.
 
 ---
 
-## 📁 Estructura del proyecto
+## 🛠️ Build from Source
+
+No Visual Studio or external SDKs required — TrayBatt compiles using the built-in Windows .NET Framework C# compiler (`csc.exe`).
+
+1. Clone or download this repository.
+2. Run **`build.bat`** from the project root.
+3. The compiled executable will be generated at `dist\TrayBatt.exe` with `assets\TrayBatt.ico` embedded.
+
+---
+
+## 📁 Project Structure
 
 ```text
 TrayBatt/
 ├── assets/
-│   ├── TrayBatt.ico          # Icono multi-resolución de la aplicación
-│   └── TrayBatt.svg          # Vector original del icono
+│   ├── TrayBatt.ico          # Multi-resolution application icon
+│   └── TrayBatt.svg          # Vector source icon
+├── docs/                     # GitHub Pages website (https://fud0dev.github.io/TrayBatt/)
 ├── src/
 │   ├── Models/
 │   │   └── DeviceBatteryInfo.cs
 │   ├── Providers/
 │   │   ├── IBatteryProvider.cs
-│   │   ├── HidBatteryProvider.cs     # Logitech HID++ 2.0 y Sony DualSense/DS4
-│   │   ├── PnpBatteryProvider.cs     # Bluetooth / BLE nativo de Windows
-│   │   └── XInputBatteryProvider.cs  # Mandos Xbox
+│   │   ├── HidBatteryProvider.cs     # Logitech HID++ 2.0 & Sony DualSense/DS4
+│   │   ├── PnpBatteryProvider.cs     # Native Windows Bluetooth / BLE PnP
+│   │   └── XInputBatteryProvider.cs  # Xbox wireless controllers
 │   ├── Services/
-│   │   ├── BatteryMonitorService.cs  # Agregación, caché y alertas
-│   │   └── SettingsService.cs        # Configuración local e inicio con Windows
+│   │   ├── BatteryMonitorService.cs  # Aggregation, caching & low-battery alerts
+│   │   └── SettingsService.cs        # Local settings & Windows startup
 │   ├── UI/
-│   │   ├── DeviceGlyphRenderer.cs    # Iconos vectoriales minimalistas
-│   │   ├── FlyoutForm.cs             # Panel flotante y ajustes
-│   │   ├── TaskbarBarForm.cs         # Barra multipantalla y detección fullscreen
-│   │   └── TrayIconRenderer.cs       # Icono dinámico de la bandeja del sistema
-│   └── Program.cs                    # Punto de entrada, instancia única y eventos de pantalla
-├── build.bat                         # Script de compilación en 1 clic
+│   │   ├── DeviceGlyphRenderer.cs    # Minimalist vector device icons
+│   │   ├── FlyoutForm.cs             # Flyout UI & settings panel
+│   │   ├── TaskbarBarForm.cs         # Multi-monitor taskbar widget & fullscreen detection
+│   │   └── TrayIconRenderer.cs       # Dynamic system tray icon
+│   └── Program.cs                    # Entry point, single-instance & display events
+├── build.bat                         # One-click build script
+├── LICENSE                           # MIT License
 └── README.md
 ```
