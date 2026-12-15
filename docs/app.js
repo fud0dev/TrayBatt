@@ -17,6 +17,16 @@
         el.setAttribute("target", "_blank");
         el.setAttribute("rel", "noopener noreferrer");
       });
+      document.querySelectorAll(".js-issues-link").forEach(function (el) {
+        el.setAttribute("href", repoUrl + "/issues");
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+      });
+      document.querySelectorAll(".js-license-link").forEach(function (el) {
+        el.setAttribute("href", repoUrl + "/blob/main/LICENSE");
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+      });
     }
   }
 

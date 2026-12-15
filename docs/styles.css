@@ -557,6 +557,12 @@ code {
   font-size: 0.88rem;
 }
 
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
 .brand-mini {
   display: flex;
   align-items: center;
