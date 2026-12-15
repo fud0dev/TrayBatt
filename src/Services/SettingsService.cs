@@ -79,6 +79,8 @@ namespace WirelessBatteryMonitor.Services
                             settings.TaskbarBarX = intVal;
                         else if (key == "TaskbarBarY" && int.TryParse(val, out intVal))
                             settings.TaskbarBarY = intVal;
+                        else if (key == "StartWithWindows" && bool.TryParse(val, out boolVal))
+                            settings.StartWithWindows = boolVal;
                         else if (key == "PinnedDeviceId")
                             settings.PinnedDeviceId = val;
                     }
@@ -89,7 +91,11 @@ namespace WirelessBatteryMonitor.Services
                 // Fallback to defaults if file is unreadable
             }
 
-            settings.StartWithWindows = IsStartupEnabled();
+            if (settings.StartWithWindows || IsStartupEnabled())
+            {
+                settings.StartWithWindows = true;
+                SetStartupEnabled(true);
+            }
             return settings;
         }
 
@@ -106,6 +112,7 @@ namespace WirelessBatteryMonitor.Services
                     "LowBatteryThreshold=" + settings.LowBatteryThreshold,
                     "NotifyLowBattery=" + settings.NotifyLowBattery,
                     "ShowTaskbarBar=" + settings.ShowTaskbarBar,
+                    "StartWithWindows=" + settings.StartWithWindows,
                     "TaskbarBarX=" + (settings.TaskbarBarX.HasValue ? settings.TaskbarBarX.Value.ToString() : ""),
                     "TaskbarBarY=" + (settings.TaskbarBarY.HasValue ? settings.TaskbarBarY.Value.ToString() : ""),
                     "PinnedDeviceId=" + (settings.PinnedDeviceId ?? string.Empty)
@@ -128,7 +135,9 @@ namespace WirelessBatteryMonitor.Services
                 {
                     if (key == null) return false;
                     object val = key.GetValue(AppRunName);
-                    return val != null && !string.IsNullOrEmpty(val.ToString());
+                    if (val == null) return false;
+                    string path = val.ToString().Trim().Trim('"');
+                    return !string.IsNullOrEmpty(path) && File.Exists(path);
                 }
             }
             catch
